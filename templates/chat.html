@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_parent">
+    <meta charset="UTF-8">
+    <title>Foodiebot</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<div class="chat-container">
+    <h1>🍕 Foodiebot</h1>
+    <div id="chatbox" class="chat-box"></div>
+    <input type="text" id="userInput" placeholder="Ask me something about food..." />
+    <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+
+/* Suggestions */
+function getSuggestionsHTML() {
+    return `
+        <div class='bot suggestions'>
+            <strong>🧠 Try one of these:</strong><br>
+            • <a href="#" onclick="sendMessageFromSuggestion('What items are left?'); return false;">What items are left?</a><br>
+            • <a href="#" onclick="requestRecipes(); return false;">Suggest a recipe</a><br>
+            • <a href="#" onclick="sendMessageFromSuggestion('Do I have eggs?'); return false;">Do I have eggs?</a><br>
+            • <a href="#" onclick="sendMessageFromSuggestion('What is the nutrition of milk?'); return false;">Check nutrition of milk</a><br>
+            • <a href="#" onclick="sendMessageFromSuggestion('When does bread expire?'); return false;">Check expiry of bread</a><br>
+            • <a href="#" onclick="parent.postMessage({ type: 'navigate', target: 'add' }, '*'); return false;">➕ Add a new item</a>
+        </div>
+    `;
+}
+
+function requestRecipes() {
+    sendMessageFromSuggestion('Suggest a recipe');
+}
+
+function sendMessage() {
+    const userText = $('#userInput').val().trim();
+    if (!userText) return;
+
+    const safeText = $('<div>').text(userText).html();
+    $('#chatbox').append(`<div class='user'><strong>You:</strong> ${safeText}</div>`);
+
+    $.get("/get", { msg: userText })
+        .done(function(data) {
+            $('#chatbox').append(`<div class='bot'><strong>Bot:</strong> ${data}</div>`);
+            $('#chatbox').append(getSuggestionsHTML());
+            $('#userInput').val('').focus();
+            $('#chatbox').scrollTop($('#chatbox')[0].scrollHeight);
+        })
+        .fail(function() {
+            $('#chatbox').append(`<div class='bot error'>Sorry, something went wrong</div>`);
+        });
+}
+
+function sendMessageFromSuggestion(text) {
+    $('#userInput').val(text).focus();
+    sendMessage();
+}
+
+$(document).ready(function () {
+
+    $('#chatbox').append(`
+        <div class='bot'>
+            <strong>Bot:</strong> 👋 Hi! I'm your food assistant.<br><br>
+            ${getSuggestionsHTML()}
+        </div>
+    `);
+
+    $('#userInput').focus();
+
+    $('#userInput').keypress(function(e) {
+        if (e.which === 13) sendMessage();
+    });
+
+    // Recipe click handling (delegated ONCE)
+    $('#chatbox').on('click', 'a[data-recipe-id]', function (e) {
+        e.preventDefault();
+
+        const recipeId = $(this).data('recipe-id');
+        const title = $(this).data('title');
+
+        parent.postMessage(
+            {
+                type: 'recipeClick',
+                recipeId: recipeId,
+                title: title
+            },
+            "*" // GitHub-safe
+        );
+    });
+});
+
+window.addEventListener('error', function(e) {
+    console.error('Chat Error:', e.message);
+});
+</script>
+
+</body>
+</html>

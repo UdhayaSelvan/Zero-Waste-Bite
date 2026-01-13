@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero Waste Bite</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    :root {
+      --primary: #ff6b81;
+      --secondary: #ffa502;
+      --accent: #70a1ff;
+      --text-dark: #2f3542;
+      --bg-overlay: rgba(255, 255, 255, 0.85);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: url('https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg') no-repeat center center/cover;
+      color: var(--text-dark);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wrapper {
+      flex: 1;
+    }
+
+    header {
+      background: var(--bg-overlay);
+      padding: 50px 30px;
+      text-align: left;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      color: var(--primary);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: var(--text-dark);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--secondary);
+      padding: 10px 20px;
+    }
+
+    nav .links a {
+      color: #fff;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      position: relative;
+    }
+
+    nav .links a:hover::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #fff;
+    }
+
+    nav button {
+      background: var(--primary);
+      color: white;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .section {
+      display: none;
+      padding: 40px 30px;
+      background-color: var(--bg-overlay);
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    form input, form textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    form button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    footer {
+      background: var(--secondary);
+      text-align: center;
+      color: white;
+      padding: 15px;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      animation: slideDown 0.5s ease-in-out;
+    }
+
+    .close {
+      float: right;
+      cursor: pointer;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    /* Recipe Details Styles */
+    #recipeDetails {
+      margin-top: 20px;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .recipe-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .recipe-header img {
+      max-height: 300px;
+      object-fit: cover;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .recipe-columns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .ingredients {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .instructions {
+      flex: 2;
+      min-width: 300px;
+    }
+
+    .ingredients ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .ingredients li {
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+    }
+
+    .ingredients li span:first-child {
+      margin-right: 10px;
+      font-weight: bold;
+      min-width: 80px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .loading-spinner {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid var(--primary);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 15px;
+    }
+
+    .error-message {
+      text-align: center;
+      padding: 20px;
+      color: var(--primary);
+    }
+
+    .back-button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 4px;
+      margin-top: 10px;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    @media(max-width: 600px) {
+      header h1 { font-size: 2rem; }
+      nav { flex-direction: column; align-items: flex-start; }
+      .recipe-columns { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <h1>Zero Waste Bite</h1>
+      <p>Creative Cooking. Conscious Living. No Waste, Just Taste 🍽️</p>
+    </header>
+
+    <nav>
+      <div class="links">
+          <a href="#home" onclick="showSection('home'); return false;">Home</a>
+          <a href="#recipes" onclick="showSection('recipes'); return false;">Recipes</a>
+          <a href="#foodbot" onclick="showSection('foodbot'); return false;">Food Bot</a>
+          <a href="#portion" onclick="showSection('portion'); return false;">Portion Challenge</a>
+          <a href="#donate" onclick="showSection('donate'); return false;">Donate Food</a>
+      </div>
+      <button onclick="openModal('login')">Login</button>
+    </nav>
+
+    <div id="home" class="section active">
+      <h2>Welcome to Zero Waste Bite</h2>
+      <p>Our mission is to reduce food waste by sharing, caring, and cooking smart. Share your leftovers or explore delicious recipes that reuse ingredients in creative ways.</p>
+    </div>
+
+    <div id="recipes" class="section">
+      <h2>Delicious Zero Waste Recipes</h2>
+      <p>Banana peel curry, stale bread pudding, veggie scrap stir-fry... turn food scraps into tasty dishes!</p>
+      <div id="recipeDetails"></div>
+    </div>
+
+    <div id="foodbot" class="section">
+      <h2>Food Bot 🤖</h2>
+      <p>I'm your FoodieBot! Ask me how to use leftovers or create a new recipe.</p>
+      <iframe 
+          src="/chat_embed" 
+          width="100%" 
+          height="600px"
+          style="border: 2px solid #ccc; border-radius: 10px;"
+          sandbox="allow-same-origin allow-scripts allow-forms allow-top-navigation"
+          id="foodbot-iframe"
+          loading="eager"
+          referrerpolicy="same-origin">
+      </iframe>
+    </div>
+
+    <div id="portion" class="section">
+      <h2>The Portion Size Challenge 🍲</h2>
+      <p>Plan your meals better! Calculate the right portion sizes for your family based on servings and reduce food waste while cooking smart.</p>
+    </div>
+
+    <div id="donate" class="section">
+      <h2>Donate Leftover Food</h2>
+      <form onsubmit="event.preventDefault(); alert('Thanks for your donation!')">
+        <input type="text" placeholder="Your Name" required />
+        <input type="text" placeholder="Location" required />
+        <textarea placeholder="Describe the food" required></textarea>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Zero Waste Bite — Save food, feed hope 🌍
+  </footer>
+
+  <!-- Modals -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('login')">&times;</span>
+      <h3>Login</h3>
+      <input type="text" placeholder="Username" />
+      <input type="password" placeholder="Password" />
+      <button onclick="alert('Logged in!')">Login</button>
+      <p>Don't have an account? <a href="#" onclick="switchModal()">Sign Up</a></p>
+    </div>
+  </div>
+
+  <div class="modal" id="signupModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('signup')">&times;</span>
+      <h3>Sign Up</h3>
+      <input type="text" placeholder="Username" />
+      <input type="email" placeholder="Email" />
+      <input type="password" placeholder="Password" />
+      <button onclick="alert('Signed up!')">Sign Up</button>
+    </div>
+  </div>
+
+    <script>
+      // 1. Navigation functions (updated)
+      function showSection(id) {
+          document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+          document.getElementById(id).classList.add('active');
+          
+          // Clear recipe details when leaving recipes section
+          if (id !== 'recipes') {
+              document.getElementById('recipeDetails').innerHTML = '';
+          }
+      }
+
+      function openModal(type) {
+          if (type === 'login') {
+              document.getElementById('loginModal').style.display = 'flex';
+          }
+      }
+
+      function closeModal(type) {
+          document.getElementById(type + 'Modal').style.display = 'none';
+      }
+
+      function switchModal() {
+          closeModal('login');
+          document.getElementById('signupModal').style.display = 'flex';
+      }
+
+      // 2. Recipe display function (optimized)
+      function showRecipe(recipeId, title) {
+          console.log("Showing recipe:", recipeId, title); // Debug log
+          showSection('recipes');
+          const recipeDetails = document.getElementById('recipeDetails');
+          
+          recipeDetails.innerHTML = `
+              <div style="text-align: center; padding: 40px;">
+                  <div class="loading-spinner"></div>
+                  <p>Loading ${title}...</p>
+              </div>
+          `;
+          
+          fetch(`/recipe/${recipeId}`)  // Explicit full URL
+              .then(response => {
+                  console.log("API response status:", response.status); // Debug log
+                  if (!response.ok) {
+                      throw new Error(`HTTP error! status: ${response.status}`);
+                  }
+                  return response.json();
+              })
+              .then(data => {
+                  console.log("API data received:", data); // Debug log
+                  if (data.error) {
+                      throw new Error(data.error);
+                  }
+                  recipeDetails.innerHTML = buildRecipeHTML(data);
+              })
+              .catch(error => {
+                  console.error('Recipe load error:', error);
+                  recipeDetails.innerHTML = `
+                      <div class="error-message">
+                          <h4>Couldn't load "${title}"</h4>
+                          <p>${error.message}</p>
+                          <div class="error-actions">
+                              <button class="back-button" onclick="showSection('foodbot')">
+                                  ← Back to Food Bot
+                              </button>
+                              <a href="https://spoonacular.com/recipes/${recipeId}" 
+                                target="_blank" 
+                                class="spoonacular-link">
+                                  🔍 View on Spoonacular
+                              </a>
+                              <button class="back-button" onclick="retryLoad(${recipeId}, '${title}')">
+                                  🔄 Try Again
+                              </button>
+                          </div>
+                      </div>
+                  `;
+              });
+      }
+
+      // Add this new function
+      function retryLoad(recipeId, title) {
+          console.log("Retrying load for:", recipeId, title);
+          showRecipe(recipeId, title);
+      }
+
+      function buildRecipeHTML(recipe) {
+          // Handle missing instructions
+          let instructions = recipe.instructions || 
+                            (recipe.analyzedInstructions && recipe.analyzedInstructions[0]?.steps?.map(step => step.step).join('<br>')) || 
+                            `No instructions provided. <a href="${recipe.sourceUrl}" target="_blank">View original recipe</a>`;
+
+          return `
+              <div class="recipe-header">
+                  <h3>${recipe.title}</h3>
+                  <img src="${recipe.image}" alt="${recipe.title}">
+                  <div class="recipe-meta">
+                      <span>⏱️ ${recipe.readyInMinutes} min</span>
+                      <span>🍽️ ${recipe.servings} servings</span>
+                      ${recipe.sourceUrl ? `<span><a href="${recipe.sourceUrl}" target="_blank">Original Recipe</a></span>` : ''}
+                  </div>
+                  ${recipe.summary ? `<div class="recipe-summary">${recipe.summary}</div>` : ''}
+              </div>
+              <div class="recipe-columns">
+                  <div class="ingredients">
+                      <h4>Ingredients:</h4>
+                      <ul>
+                          ${recipe.extendedIngredients.map(ing => `
+                              <li>${ing.original}</li>
+                          `).join('')}
+                      </ul>
+                  </div>
+                  <div class="instructions">
+                      <h4>Instructions:</h4>
+                      <div>${instructions}</div>
+                  </div>
+              </div>
+          `;
+      }
+
+      // 4. Secure message handler
+      window.addEventListener('message', (event) => {
+        if (!event.data || !event.data.type) return;
+
+        if (event.data.type === 'recipeClick') {
+          showRecipe(event.data.recipeId, event.data.title);
+        }
+
+        if (event.data.type === 'navigate') {
+          const iframe = document.getElementById('foodbot-iframe');
+
+          if (event.data.target === 'add') {
+            iframe.src = '/add_embed';   // ✅ relative
+            showSection('foodbot');
+          }
+
+          if (event.data.target === 'chat') {
+            iframe.src = '/chat_embed';  // ✅ relative
+            showSection('foodbot');
+          }
+        }
+      });
+
+      // 5. Initialize
+      document.addEventListener('DOMContentLoaded', function() {
+          const iframe = document.getElementById('foodbot-iframe');
+          if (iframe) {
+              iframe.addEventListener('load', () => {
+                  console.log("Chatbot iframe ready");
+              });
+          }
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Grocery Item</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="chat-container">
+        <h2>📝 Add or Update Grocery Item</h2>
+        <form action="/submit" method="post" target="_top">
+            <label>Item name:</label><br>
+            <input type="text" name="item" required><br><br>
+
+            <label>Expiry date:</label><br>
+            <input type="text" name="expiry" required><br><br>
+
+            <label>Nutritional info:</label><br>
+            <input type="text" name="nutrition" required><br><br>
+
+            <label>Quantity:</label><br>
+            <input type="number" step="0.01" name="quantity" required><br><br>
+
+            <label>Unit:</label><br>
+            <input type="text" name="unit" placeholder="litre / kg / pieces" required><br><br>
+
+            <label>
+                <input type="checkbox" name="available"> Currently available
+            </label><br><br>
+
+            <button type="submit">Save</button>
+        </form>
+        <br>
+        <a href="#" onclick="parent.postMessage({ type: 'navigate', target: 'chat' }, '*'); return false;">← Back to Chat</a>
+    </div>
+    <script>
+    document.querySelector('form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        fetch('/submit', {
+            method: 'POST',
+            body: new FormData(this)
+        })
+        .then(response => {
+            if (response.ok) {
+                // Tell parent page to go back to chat view
+                parent.postMessage({ type: 'navigate', target: 'chat' }, '*');
+            } else {
+                alert('Error saving item');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error saving item');
+        });
+    });
+    </script>
+</body>
+</html>

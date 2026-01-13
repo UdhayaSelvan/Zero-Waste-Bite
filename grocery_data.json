@@ -1,0 +1,163 @@
+{
+  "eggs": {
+    "expiry": "2025-04-28",
+    "nutrition": "A large, hard-boiled egg is a nutrient-rich food source, providing high-quality protein, vitamins, and minerals. It contains approximately 77 calories, 6 grams of protein, 5 grams of fat, and minimal carbohydrates. Eggs are particularly rich in choline, vitamin B12, vitamin D, and antioxidants like lutein and zeaxanthin.",
+    "quantity": 12.0,
+    "unit": "pieces",
+    "status": "available"
+  },
+  "milk": {
+    "expiry": "2025-04-19",
+    "nutrition": "150 calories, 8 grams of protein, 8 grams of fat, 12 grams of carbohydrates, and 12 grams of sugar (lactose)",
+    "quantity": 1.0,
+    "unit": "litre",
+    "status": "available"
+  },
+  "bread": {
+    "expiry": "2025-04-20",
+    "nutrition": "70 calories, 2 grams of protein, 1 gram of fat, 13 grams of carbohydrates per slice",
+    "quantity": 4.0,
+    "unit": "slices",
+    "status": "available"
+  },
+  "cheese": {
+    "expiry": "2025-05-10",
+    "nutrition": "113 calories, 7 grams of protein, 9 grams of fat per ounce",
+    "quantity": 1.0,
+    "unit": "cup",
+    "status": "available"
+  },
+  "butter": {
+    "expiry": "2025-06-15",
+    "nutrition": "102 calories, 12 grams of fat per tablespoon",
+    "quantity": 1.0,
+    "unit": "stick",
+    "status": "available"
+  },
+  "bundle of asparagus": {
+    "expiry": "2025-04-25",
+    "nutrition": "Low in calories and a good source of fiber, folate, and vitamins A, C, and K.",
+    "quantity": 1,
+    "unit": "bundle",
+    "status": "available"
+  },
+  "nutmeg": {
+    "expiry": "2026-01-01",
+    "nutrition": "Rich in antioxidants, commonly used in small amounts for flavoring.",
+    "quantity": 50,
+    "unit": "grams",
+    "status": "available"
+  },
+  "dijon mustard": {
+    "expiry": "2025-07-15",
+    "nutrition": "Low-calorie condiment with small amounts of protein and carbs.",
+    "quantity": 1,
+    "unit": "bottle",
+    "status": "available"
+  },
+  "forest ham": {
+    "expiry": "2025-04-24",
+    "nutrition": "Protein-rich deli meat, contains sodium and fats.",
+    "quantity": 200,
+    "unit": "grams",
+    "status": "available"
+  },
+  "ham": {
+    "expiry": "2025-04-24",
+    "nutrition": "High in protein, contains fats and sodium.",
+    "quantity": 200,
+    "unit": "grams",
+    "status": "available"
+  },
+  "turkey": {
+    "expiry": "2025-04-24",
+    "nutrition": "Lean protein with low fat content.",
+    "quantity": 200,
+    "unit": "grams",
+    "status": "available"
+  },
+  "thick leeks": {
+    "expiry": "2025-04-23",
+    "nutrition": "Rich in vitamins A, C, and K, with fiber and antioxidants.",
+    "quantity": 2,
+    "unit": "stalks",
+    "status": "available"
+  },
+  "chives": {
+    "expiry": "2025-04-20",
+    "nutrition": "Low in calories, contains vitamin K and antioxidants.",
+    "quantity": 1,
+    "unit": "bunch",
+    "status": "available"
+  },
+  "thyme leaves": {
+    "expiry": "2025-08-01",
+    "nutrition": "Herb with antioxidants and vitamin C.",
+    "quantity": 20,
+    "unit": "grams",
+    "status": "available"
+  },
+  "heavy cream": {
+    "expiry": "2025-04-22",
+    "nutrition": "High in fat and calories, used in creamy recipes.",
+    "quantity": 250,
+    "unit": "ml",
+    "status": "available"
+  },
+  "blackberries": {
+    "expiry": "2025-04-20",
+    "nutrition": "High in fiber, vitamin C, and antioxidants.",
+    "quantity": 1,
+    "unit": "box",
+    "status": "available"
+  },
+  "vanilla bean": {
+    "expiry": "2026-01-01",
+    "nutrition": "Used for flavor, contains vanillin compound.",
+    "quantity": 2,
+    "unit": "pods",
+    "status": "available"
+  },
+  "berries": {
+    "expiry": "2025-04-21",
+    "nutrition": "High in antioxidants, vitamins C and K.",
+    "quantity": 1,
+    "unit": "box",
+    "status": "available"
+  },
+  "maple syrup": {
+    "expiry": "2026-01-01",
+    "nutrition": "Natural sweetener high in sugar.",
+    "quantity": 1,
+    "unit": "bottle",
+    "status": "available"
+  },
+  "sugar": {
+    "expiry": "2026-01-01",
+    "nutrition": "High in calories, primarily carbohydrates.",
+    "quantity": 1,
+    "unit": "kg",
+    "status": "available"
+  },
+  "salt": {
+    "expiry": "2026-01-01",
+    "nutrition": "Essential mineral, high in sodium.",
+    "quantity": 1,
+    "unit": "kg",
+    "status": "available"
+  },
+  "lemon": {
+    "expiry": "2025-05-28",
+    "nutrition": "an excellent source of vitamin C, and are low calorie and relatively high in fiber.",
+    "quantity": 2.0,
+    "unit": "pieces",
+    "status": "available"
+  },
+  "yogurt": {
+    "expiry": "2026-01-17",
+    "nutrition": "100g of yogurt contains: 60-70 calories, 4-5g of protein, 3-4g of fat, and 4-6g of carbohydrates",
+    "quantity": 0.2,
+    "unit": "kg",
+    "status": "available"
+  }
+}
